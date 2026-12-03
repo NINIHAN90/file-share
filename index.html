@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="비밀번호로 보호된 파일 공유 페이지입니다.">
+<title>파일 공유 · 모던맘 초기 이유식 식단표</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #1d2129;
+    --muted: #8a919c;
+    --line: #e8eaee;
+    --accent: #4b7bec;
+    --accent-dark: #3a66cc;
+    --accent-soft: #eef3ff;
+    --danger: #e05a5a;
+    --radius: 20px;
+    --shadow: 0 8px 28px rgba(20, 26, 40, 0.06), 0 1px 2px rgba(20, 26, 40, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    padding: 24px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+                 "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px 24px;
+    animation: rise 0.28s ease-out both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- 잠금 화면 ---------- */
+
+  .badge {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    text-align: center;
+  }
+
+  .sub {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  .field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fbfbfc;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+
+  .field:focus-within {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .field input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 6px 15px 16px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 17px;
+    letter-spacing: 0.18em;
+    border-radius: 14px;
+    outline: none;
+  }
+
+  .field input::placeholder { color: #b6bcc5; letter-spacing: 0.1em; }
+
+  .toggle {
+    flex: 0 0 auto;
+    margin-right: 6px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .toggle:hover { background: #f0f1f4; color: var(--text); }
+
+  .error {
+    margin: 10px 2px 0;
+    color: var(--danger);
+    font-size: 13.5px;
+  }
+
+  .error[hidden] { display: none; }
+
+  .shake { animation: shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+
+  @keyframes shake {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(4px); }
+    30%, 50%, 70% { transform: translateX(-6px); }
+    40%, 60% { transform: translateX(6px); }
+  }
+
+  .primary {
+    width: 100%;
+    margin-top: 16px;
+    padding: 15px 18px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.08s;
+  }
+
+  .primary:hover { background: var(--accent-dark); }
+  .primary:active { transform: translateY(1px); }
+
+  .hint {
+    margin: 18px 0 0;
+    color: #a9afb9;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  /* ---------- 잠금 해제 후 ---------- */
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .top h1 { text-align: left; font-size: 19px; margin: 0; }
+
+  .notice {
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: #4a66a8;
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  .files { display: grid; gap: 14px; }
+
+  .file {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fcfcfd;
+  }
+
+  .file-head {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .file-icon {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--danger);
+    letter-spacing: -0.3px;
+  }
+
+  .file-title {
+    margin: 1px 0 3px;
+    font-size: 15.5px;
+    font-weight: 600;
+    word-break: keep-all;
+  }
+
+  .file-name {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    word-break: break-all;
+  }
+
+  .file-meta {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: var(--accent-dark); }
+
+  .btn-ghost {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  .btn-ghost:hover { border-color: #cfd4dc; background: #fafbfc; }
+
+  .link-btn {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .link-btn:hover { background: #f0f1f4; color: var(--text); }
+
+  .link-btn:hover { color: var(--text); }
+
+  @media (max-width: 380px) {
+    .card { padding: 26px 18px; }
+    .actions { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .shake { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- 잠금 화면 -->
+  <section id="lock-view" class="card" aria-labelledby="lock-title">
+    <div class="badge" aria-hidden="true">🔒</div>
+    <h1 id="lock-title">비밀번호를 입력해 주세요</h1>
+    <p class="sub">공유받은 파일을 열려면 비밀번호가 필요해요.</p>
+
+    <form id="lock-form" novalidate>
+      <div class="field" id="field">
+        <input
+          id="password"
+          name="password"
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          autocomplete="off"
+          placeholder="비밀번호"
+          aria-label="비밀번호"
+          aria-describedby="error-msg">
+        <button type="button" id="toggle-view" class="toggle" aria-label="비밀번호 표시">보기</button>
+      </div>
+      <p id="error-msg" class="error" role="alert" aria-live="polite" hidden></p>
+      <button type="submit" class="primary">확인</button>
+    </form>
+
+    <p class="hint">테스트용 공유 페이지입니다.</p>
+  </section>
+
+  <!-- 잠금 해제 후 -->
+  <section id="file-view" class="card" aria-labelledby="files-title" hidden>
+    <div class="top">
+      <h1 id="files-title">공유된 파일</h1>
+      <button type="button" id="lock-again" class="link-btn">잠그기</button>
+    </div>
+
+    <p class="notice">테스트용 공유 페이지</p>
+
+    <div class="files" id="file-list"></div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== 설정 ===== */
+  var PASSWORD = '1357';
+  var STORAGE_KEY = 'file-share:unlocked';
+
+  /* 여러 파일을 올릴 때는 아래 배열에 항목을 추가하면 카드가 자동으로 늘어납니다. */
+  var FILES = [
+    {
+      title: '모던맘 초기 이유식 식단표',
+      name: '모던맘_초기이유식식단표.pdf',
+      url: './모던맘_초기이유식식단표.pdf',
+      meta: '47KB · PDF 1페이지'
+    }
+  ];
+
+  var WRONG_MESSAGE = '비밀번호가 맞지 않아요.';
+
+  /* ===== 요소 ===== */
+  var lockView = document.getElementById('lock-view');
+  var fileView = document.getElementById('file-view');
+  var form = document.getElementById('lock-form');
+  var field = document.getElementById('field');
+  var input = document.getElementById('password');
+  var toggleView = document.getElementById('toggle-view');
+  var errorMsg = document.getElementById('error-msg');
+  var fileList = document.getElementById('file-list');
+
+  /* ===== 파일 카드 ===== */
+  function buildFileCard(item) {
+    var card = document.createElement('article');
+    card.className = 'file';
+
+    var head = document.createElement('div');
+    head.className = 'file-head';
+
+    var icon = document.createElement('div');
+    icon.className = 'file-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = 'PDF';
+
+    var info = document.createElement('div');
+
+    var title = document.createElement('h2');
+    title.className = 'file-title';
+    title.textContent = item.title;
+
+    var name = document.createElement('p');
+    name.className = 'file-name';
+    name.textContent = item.name;
+
+    info.appendChild(title);
+    info.appendChild(name);
+    head.appendChild(icon);
+    head.appendChild(info);
+
+    var meta = document.createElement('p');
+    meta.className = 'file-meta';
+    meta.textContent = item.meta;
+
+    var actions = document.createElement('div');
+    actions.className = 'actions';
+
+    var download = document.createElement('a');
+    download.className = 'btn btn-primary';
+    download.href = item.url;
+    download.setAttribute('download', item.name);
+    download.textContent = '파일 다운로드';
+
+    var preview = document.createElement('a');
+    preview.className = 'btn btn-ghost';
+    preview.href = item.url;
+    preview.target = '_blank';
+    preview.rel = 'noopener';
+    preview.textContent = '미리보기 (새 탭)';
+
+    actions.appendChild(download);
+    actions.appendChild(preview);
+
+    card.appendChild(head);
+    card.appendChild(meta);
+    card.appendChild(actions);
+
+    return card;
+  }
+
+  function renderFiles() {
+    fileList.textContent = '';
+    FILES.forEach(function (item) {
+      fileList.appendChild(buildFileCard(item));
+    });
+  }
+
+  /* ===== 화면 전환 ===== */
+  function showLocked() {
+    fileView.hidden = true;
+    lockView.hidden = false;
+    input.value = '';
+    hideError();
+    input.focus();
+  }
+
+  function showUnlocked() {
+    renderFiles();
+    lockView.hidden = true;
+    fileView.hidden = false;
+  }
+
+  /* ===== 오류 표시 ===== */
+  function showError() {
+    errorMsg.textContent = WRONG_MESSAGE;
+    errorMsg.hidden = false;
+    field.classList.remove('shake');
+    // 같은 애니메이션을 연달아 재생하기 위한 리플로우 트리거
+    void field.offsetWidth;
+    field.classList.add('shake');
+    input.value = '';
+    input.focus();
+  }
+
+  function hideError() {
+    errorMsg.hidden = true;
+    errorMsg.textContent = '';
+    field.classList.remove('shake');
+  }
+
+  field.addEventListener('animationend', function () {
+    field.classList.remove('shake');
+  });
+
+  input.addEventListener('input', function () {
+    if (!errorMsg.hidden) hideError();
+  });
+
+  /* ===== 비밀번호 표시 토글 ===== */
+  toggleView.addEventListener('click', function () {
+    var revealed = input.type === 'text';
+    input.type = revealed ? 'password' : 'text';
+    toggleView.textContent = revealed ? '보기' : '가리기';
+    toggleView.setAttribute(
+      'aria-label',
+      revealed ? '비밀번호 표시' : '비밀번호 가리기'
+    );
+    input.focus();
+  });
+
+  /* ===== 제출 ===== */
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    if (input.value === PASSWORD) {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, '1');
+      } catch (err) {
+        /* 저장이 막힌 브라우저에서는 이번 방문에서만 열립니다. */
+      }
+      showUnlocked();
+      return;
+    }
+
+    showError();
+  });
+
+  /* ===== 다시 잠그기 ===== */
+  function lockAgain() {
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch (err) {
+      /* 무시 */
+    }
+    showLocked();
+  }
+
+  var lockAgainBtn = document.getElementById('lock-again');
+  lockAgainBtn.addEventListener('click', lockAgain);
+
+  /* ===== 처음 상태 ===== */
+  var unlocked = false;
+  try {
+    unlocked = sessionStorage.getItem(STORAGE_KEY) === '1';
+  } catch (err) {
+    unlocked = false;
+  }
+
+  if (unlocked) {
+    showUnlocked();
+  } else {
+    input.focus();
+  }
+})();
+</script>
+</body>
+</html>
